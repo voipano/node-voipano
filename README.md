@@ -145,6 +145,19 @@ try {
 
 Dedicated errors: `ApiError`, `AuthenticationError`, `PermissionError`, `NotFoundError`, `ValidationError`, `RateLimitError`, `ServerError`, `TransportError`, `UnexpectedResponseError`, `WebhookVerificationError`.
 
+### API rate limits
+
+The public Webservice API uses two rate limits:
+
+- General API middleware: 60 requests per minute per authenticated user, or IP when no user is available.
+- Webservice middleware: 6 requests per minute by default, shared across Webservice endpoints for the same authenticated user. The IP is used as a fallback key.
+
+The Webservice default is configurable on the server using `WEBSERVICE_RATE_LIMIT_PER_MINUTE` (minimum enforced value: 1).
+
+Both `/api/webservice/*` and `/api/v1/webservice/*` are covered. Exceeding either limit returns HTTP 429. Respect `Retry-After` when provided by the server. Do not blindly retry call or OTP requests after timeouts without checking the result of the original request.
+
+These are backend source-code defaults, not a guarantee of the current production configuration.
+
 ## Testing and release
 
 ```bash
