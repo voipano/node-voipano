@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-11-22
+
+- Harden the public secret scanner against backup and binary files.
+
 ## [1.0.0] - 2026-11-22
 
 - Initial official Node.js SDK for Voipano Public API v1.
