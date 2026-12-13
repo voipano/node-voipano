@@ -52,6 +52,6 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "semantic-release": "26.0.1"
+    "semantic-release": "26.0.2"
   }
 }
